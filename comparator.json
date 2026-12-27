@@ -1,0 +1,8 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos585.erdos_585.variants.lower_bound"
+  ],
+  "enable_nanoda": false
+}

@@ -1,0 +1,74 @@
+version: v0.4
+project:
+  name: Erdős Problem 585 — Pyber–Rödl–Szemerédi Lower Bound on Graphs Without Two Edge-Disjoint Cycles on the Same Vertex Set
+  description: Lean 4 formalization by Gemini Neon of Erdos585.erdos_585.variants.lower_bound
+    from google-deepmind/formal-conjectures, proving the Pyber–Rödl–Szemerédi (1995)
+    lower bound that for all sufficiently large n there exists an n-vertex graph with
+    at least c * n * log(log n) edges containing no two edge-disjoint cycles on the
+    same vertex set (and in fact no 4-regular subgraph).
+  authors:
+  - 洪浩淼 (Hong Haomiao)
+  license: Apache-2.0
+  responsible_maintainers:
+  - 洪浩淼 (Hong Haomiao)
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05C35
+  - 05C38
+sources:
+- title: Dense graphs without 3-regular subgraphs
+  authors:
+  - László Pyber
+  - Vojtěch Rödl
+  - Endre Szemerédi
+  location: J. Combin. Theory Ser. B 63 (1995), 41–54 ([PRS95])
+  type: paper
+  relationship: formalizes
+  note: Constructs n-vertex graphs with Omega(n log log n) edges containing no k-regular
+    subgraph; applied to 4-regular subgraphs to rule out two edge-disjoint cycles on
+    the same vertex set.
+- title: google-deepmind/formal-conjectures (FormalConjectures/ErdosProblems/585.lean)
+  location: https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/ErdosProblems/585.lean
+  type: other
+  relationship: adapts
+  note: 'Source of the target statement: Erdos585.erdos_585.variants.lower_bound.'
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/ErdosProblems/585.lean
+  relationship: adapts
+  note: Adapted Erdos585.HasTwoEdgeDisjointCyclesSameVertexSet and Erdos585.erdos_585.variants.lower_bound.
+status:
+  scope: Lean 4 formalization by Gemini Neon of Erdos585.erdos_585.variants.lower_bound
+    from google-deepmind/formal-conjectures.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+build:
+  lean_toolchain: leanprover/lean4:v4.36.0
+  mathlib_rev: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+  command: lake build Challenge Solution
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini Neon
+    framework: Lean 4 proof development, debugging, and verification
+    tool_setup: Lean 4.36.0 with Mathlib, Lake, standalone lean -o re-compilation,
+      axiom checks, and pp.all statement parity checks.
+  notes: Formalized by Gemini Neon under the direction of 洪浩淼 (Hong Haomiao, @dumbjack),
+    who maintains this repository. No independent human review of the proof is claimed.
+review:
+  status: agent-reviewed
+  notes: Independent Lean 4.36.0 re-compilation (lake env lean -o and lake build Challenge
+    Solution), axiom checks, and pp.all target type parity checks passed. No independent
+    human review is claimed.
+alignment:
+  namespace: Erdos585
+  statements:
+  - name: erdos_585.variants.lower_bound
+    status: exact
+    note: Target declaration checked against FormalConjectures/ErdosProblems/585.lean.
